@@ -1,0 +1,40 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <!-- Cercle extÃ©rieur blanc -->
+  <circle cx="100" cy="100" r="95" fill="#ffffff" stroke="#0D2E45" stroke-width="3"/>
+  
+  <!-- Cercle bleu foncÃ© -->
+  <circle cx="100" cy="100" r="90" fill="#0D2E45"/>
+  
+  <!-- Texte "POISSONNERIE" en arc supÃ©rieur -->
+  <path id="arcTop" fill="none" d="M 30,100 A 70,70 0 0,1 170,100"/>
+  <text font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff" letter-spacing="2">
+    <textPath href="#arcTop" startOffset="50%" text-anchor="middle">
+      POISSONNERIE
+    </textPath>
+  </text>
+  
+  <!-- Horizon - ligne bleu clair -->
+  <line x1="20" y1="110" x2="180" y2="110" stroke="#5BA3D0" stroke-width="2"/>
+  
+  <!-- Eau - demi-cercle bleu clair -->
+  <path d="M 20,110 Q 100,140 180,110 L 180,180 Q 100,180 20,180 Z" fill="#5BA3D0"/>
+  
+  <!-- Soleil/Lune blanc -->
+  <circle cx="100" cy="60" r="18" fill="#ffffff"/>
+  
+  <!-- Bateau silhouette -->
+  <g fill="#000000">
+    <!-- Coque du bateau -->
+    <path d="M 75,100 L 70,110 L 130,110 L 125,100 Z"/>
+    <!-- PÃªcheur assis -->
+    <ellipse cx="90" cy="95" rx="5" ry="7"/>
+    <!-- Canne Ã  pÃªche -->
+    <line x1="90" y1="88" x2="105" y2="70" stroke="#000000" stroke-width="2"/>
+    <line x1="105" y1="70" x2="115" y2="85" stroke="#000000" stroke-width="1"/>
+  </g>
+  
+  <!-- Texte "Al Maktoum" en cursive -->
+  <text x="100" y="155" font-family="'Brush Script MT', cursive" font-size="28" font-weight="normal" fill="#0D2E45" text-anchor="middle" font-style="italic">
+    Al Maktoum
+  </text>
+</svg>

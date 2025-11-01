@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /confirmation
+
+# Sitemap
+Sitemap: http://localhost:8000/sitemap.xml
+
+# Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /

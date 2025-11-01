@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="48" fill="#0D2E45"/>
+  
+  <!-- Fish icon -->
+  <path d="M30 50 L50 35 L70 50 L65 55 L35 55 Z" fill="#5BA3D0" stroke="#FFD700" stroke-width="2"/>
+  
+  <!-- Water waves -->
+  <path d="M20 65 Q25 60 30 65 T40 65" stroke="#5BA3D0" stroke-width="2" fill="none"/>
+  <path d="M50 65 Q55 60 60 65 T70 65" stroke="#5BA3D0" stroke-width="2" fill="none"/>
+  
+  <!-- Text P -->
+  <text x="50" y="75" font-family="Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="middle" fill="#FFD700">P</text>
+</svg>
