@@ -35,8 +35,7 @@ class ProductsTable
                 SpatieMediaLibraryImageColumn::make('primary')
                     ->label('Image')
                     ->collection('primary')
-                    ->conversion('thumb')
-                    ->visibility('public'),
+                    ->conversion('thumb'),
                 TextColumn::make('price_per_kg')
                     ->label('Prix standard')
                     ->numeric()
