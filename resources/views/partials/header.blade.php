@@ -94,7 +94,6 @@
           <span 
             id="cart-badge" 
             class="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-bold rounded-full h-6 w-6 flex items-center justify-center hidden"
-            data-count="0"
           >
             0
           </span>
@@ -177,41 +176,5 @@
     }
   });
 
-  async function hydrateCartBadgeFromSession() {
-    if (typeof fetch === 'undefined') {
-      return;
-    }
 
-    try {
-      const response = await fetch('/api/cart/session', {
-        headers: {
-          'Accept': 'application/json'
-        },
-        credentials: 'same-origin'
-      });
-
-      if (!response.ok) {
-        return;
-      }
-
-      const data = await response.json();
-      const badge = document.getElementById('cart-badge');
-      if (!badge) {
-        return;
-      }
-
-      const count = data?.totals?.items_count ?? 0;
-
-      badge.dataset.count = count;
-      badge.textContent = count;
-
-      if (count > 0) {
-        badge.classList.remove('hidden');
-      }
-    } catch (error) {
-      console.debug('Cannot hydrate cart badge', error);
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', hydrateCartBadgeFromSession);
 </script>

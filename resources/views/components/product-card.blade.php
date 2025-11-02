@@ -71,27 +71,29 @@
             @if ($showAddToCart)
                 <div class="border-t pt-3 space-y-3">
                     <div class="flex items-center justify-between">
-                        <label class="text-sm font-medium text-gray-700">Quantité (kg):</label>
+                        <label for="{{ 'qty-' . $product->id }}" class="text-sm font-medium text-gray-700">Quantité (kg):</label>
                         <div class="flex items-center space-x-2">
                             @php $inputId = 'qty-' . $product->id; @endphp
                             <button type="button"
-                                    class="qty-decrease bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center transition font-bold"
+                                    class="qty-adjust bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center transition font-bold"
                                     data-target="{{ $inputId }}"
+                                    data-delta="-0.5"
                                     aria-label="Diminuer la quantité">
                                 <i class="fas fa-minus text-xs"></i>
                             </button>
                             <input type="number"
                                    id="{{ $inputId }}"
                                    name="quantity"
-                                   value="1"
-                                   min="1"
-                                   step="1"
+                                   value="0.5"
+                                   min="0.5"
+                                   step="0.5"
                                    max="{{ $product->stock_kg }}"
                                    class="w-20 text-center border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-2 focus:ring-[#5BA3D0]"
                                    aria-label="Quantité en kilogrammes">
                             <button type="button"
-                                    class="qty-increase bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center transition font-bold"
+                                    class="qty-adjust bg-gray-200 hover:bg-gray-300 text-gray-700 w-8 h-8 rounded-full flex items-center justify-center transition font-bold"
                                     data-target="{{ $inputId }}"
+                                    data-delta="0.5"
                                     aria-label="Augmenter la quantité">
                                 <i class="fas fa-plus text-xs"></i>
                             </button>

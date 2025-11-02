@@ -96,26 +96,27 @@
       <div class="border-t pt-6 space-y-4">
         <div>
           <label class="block text-sm font-medium text-gray-700 mb-2">Quantité (kg)</label>
-          <div class="flex items-center space-x-2">
-            <button type="button" class="qty-decrease bg-gray-200 hover:bg-gray-300 text-gray-700 w-10 h-10 rounded-full flex items-center justify-center" data-target="product-qty">
-              <i class="fas fa-minus text-xs"></i>
-            </button>
-            <input type="number" id="product-qty" name="quantity" value="1" min="1" step="1" max="{{ $product->stock_kg }}" class="w-24 text-center border border-gray-300 rounded px-4 py-2">
-            <button type="button" class="qty-increase bg-gray-200 hover:bg-gray-300 text-gray-700 w-10 h-10 rounded-full flex items-center justify-center" data-target="product-qty">
-              <i class="fas fa-plus text-xs"></i>
-            </button>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          class="add-to-cart-btn w-full bg-[#5BA3D0] hover:bg-[#4A8FBD] text-white font-bold py-4 px-6 rounded-lg transition flex items-center justify-center gap-2"
-          data-product-id="{{ $product->id }}"
-          data-product-name="{{ $product->name }}"
-          data-price="{{ $product->effective_price_per_kg }}"
-          data-quantity-input="product-qty"
-        >
-          <i class="fas fa-shopping-cart"></i>
+                      <div class="flex items-center space-x-2">
+                        <button type="button" class="qty-adjust bg-gray-200 hover:bg-gray-300 text-gray-700 w-10 h-10 rounded-full flex items-center justify-center" data-target="product-qty" data-delta="-0.5">
+                          <i class="fas fa-minus text-xs"></i>
+                        </button>
+                        <input type="number" id="product-qty" name="quantity" value="1.0" min="0.5" step="0.5" max="{{ $product->stock_kg }}" class="w-24 text-center border border-gray-300 rounded px-4 py-2">
+                        <button type="button" class="qty-adjust bg-gray-200 hover:bg-gray-300 text-gray-700 w-10 h-10 rounded-full flex items-center justify-center" data-target="product-qty" data-delta="0.5">
+                          <i class="fas fa-plus text-xs"></i>
+                        </button>
+                      </div>
+                    </div>
+          
+                    <button
+                      type="button"
+                      class="add-to-cart-btn w-full bg-[#5BA3D0] hover:bg-[#4A8FBD] text-white font-bold py-4 px-6 rounded-lg transition flex items-center justify-center gap-2"
+                      data-product-id="{{ $product->id }}"
+                      data-product-name="{{ $product->name }}"
+                      data-price="{{ $product->effective_price_per_kg }}"
+                      data-stock="{{ $product->stock_kg }}"
+                      data-product-url="{{ route('products.show', $product->slug) }}"
+                      data-quantity-input="product-qty"
+                    >          <i class="fas fa-shopping-cart"></i>
           <span>Ajouter au panier</span>
         </button>
       </div>

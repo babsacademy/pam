@@ -132,13 +132,13 @@
                 <div class="text-sm text-gray-600">Payez à la livraison ou au retrait</div>
               </div>
             </label>
-            <label class="flex items-start border rounded-lg p-4 cursor-pointer hover:bg-gray-50">
+            {{-- <label class="flex items-start border rounded-lg p-4 cursor-pointer hover:bg-gray-50">
               <input type="radio" name="payment[method]" value="mobile" class="mt-1">
               <div class="ml-3 flex-1">
                 <div class="font-medium text-gray-800">Mobile Money</div>
                 <div class="text-sm text-gray-600">Orange Money, Free Money ou T-Money</div>
               </div>
-            </label>
+            </label> --}}
           </div>
         </div>
 
@@ -228,7 +228,11 @@
     let cartItems = [];
     let selectedZone = null;
 
-    const formatCurrency = (value) => new Intl.NumberFormat('fr-FR').format(Math.round(value)) + ' F CFA';
+    const formatCurrency = (value) => {
+        const num = parseFloat(value);
+        const rounded = Math.round(Number.isFinite(num) ? num : 0);
+        return new Intl.NumberFormat('fr-FR').format(rounded) + ' F CFA';
+    };
     const formatWeight = (value) => Number(value).toFixed(2) + ' kg';
 
     function ensureCart() {
@@ -250,6 +254,7 @@
       cartList.innerHTML = '';
 
       cart.forEach(item => {
+        const itemTotal = Number(item.price_per_kg || 0) * Number(item.quantity_kg || 0);
         const li = document.createElement('li');
         li.className = 'flex items-start justify-between gap-3';
         li.innerHTML = `
@@ -258,15 +263,15 @@
             <p class="text-sm text-gray-500">${formatCurrency(item.price_per_kg)} / kg · ${Number(item.quantity_kg).toFixed(2)} kg</p>
           </div>
           <div class="text-right text-sm font-semibold text-[#0D2E45]">
-            ${formatCurrency(item.total)}
+            ${formatCurrency(itemTotal)}
           </div>
         `;
         cartList.appendChild(li);
       });
 
-      const totals = CartManager.getCartTotals();
-      itemsCountEl.textContent = totals.items_count;
-      totalWeightEl.textContent = formatWeight(totals.total_weight);
+      const totals = CartManager.getTotals();
+      itemsCountEl.textContent = totals.count;
+      totalWeightEl.textContent = formatWeight(totals.weight);
       subtotalEl.textContent = formatCurrency(totals.subtotal);
 
       const fee = selectedZone ? selectedZone.delivery_fee : 0;

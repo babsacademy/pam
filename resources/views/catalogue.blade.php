@@ -71,6 +71,11 @@
             </label>
           </div>
 
+          <!-- Ajout du champ de tri caché -->
+          @if ($sort)
+            <input type="hidden" name="sort" value="{{ $sort }}">
+          @endif
+
           <div class="space-y-3 border-t pt-4">
             <button type="submit" class="w-full bg-[#0D2E45] hover:bg-[#081A28] text-white font-semibold py-2.5 rounded-lg transition flex items-center justify-center space-x-2">
               <i class="fas fa-check"></i><span>Appliquer les filtres</span>
@@ -92,11 +97,19 @@
 
           <div class="flex items-center gap-3">
             <label for="sort" class="text-sm text-gray-600">Trier par</label>
-            <select id="sort" name="sort" form="sort-form" class="form-select text-sm border-gray-300 rounded-lg" onchange="this.form.submit()">
-              <option value="" @selected($sort === null)>Recommandés</option>
-              <option value="price_asc" @selected($sort === 'price_asc')>Prix croissant</option>
-              <option value="price_desc" @selected($sort === 'price_desc')>Prix décroissant</option>
-            </select>
+            <form method="GET" action="{{ route('catalogue') }}" class="inline">
+              @foreach ($selectedCategories as $categorySlug)
+                <input type="hidden" name="category[]" value="{{ $categorySlug }}">
+              @endforeach
+              @if ($selectedFresh)
+                <input type="hidden" name="fresh" value="1">
+              @endif
+              <select id="sort" name="sort" class="form-select text-sm border-gray-300 rounded-lg" onchange="this.form.submit()">
+                <option value="" @selected($sort === null)>Recommandés</option>
+                <option value="price_asc" @selected($sort === 'price_asc')>Prix croissant</option>
+                <option value="price_desc" @selected($sort === 'price_desc')>Prix décroissant</option>
+              </select>
+            </form>
           </div>
         </div>
       </div>
@@ -118,15 +131,5 @@
       </div>
     </main>
   </div>
-
-  <form id="sort-form" method="GET" action="{{ route('catalogue') }}" class="hidden">
-    @foreach ($selectedCategories as $categorySlug)
-      <input type="hidden" name="category[]" value="{{ $categorySlug }}">
-    @endforeach
-    @if ($selectedFresh)
-      <input type="hidden" name="fresh" value="1">
-    @endif
-    <input type="hidden" name="sort" value="{{ $sort }}">
-  </form>
 </div>
 @endsection

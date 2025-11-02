@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\SiteSettings\Schemas;
 
-use Filament\Forms\Components\FileUpload;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
+use Filament\Forms\FileUpload;
+use Filament\Forms\Textarea;
+use Filament\Forms\TextInput;
 use Filament\Schemas\Schema;
 
 class SiteSettingForm

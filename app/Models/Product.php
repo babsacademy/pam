@@ -158,9 +158,9 @@ class Product extends Model implements HasMedia
         return 'slug';
     }
 
-    public function getEffectivePricePerKgAttribute(): string
+    public function getEffectivePricePerKgAttribute(): float
     {
-        return (string) ($this->promo_price_per_kg ?? $this->price_per_kg);
+        return (float) ($this->promo_price_per_kg ?? $this->price_per_kg ?? 0);
     }
 
     public function getIsLowStockAttribute(): bool
@@ -315,8 +315,6 @@ class Product extends Model implements HasMedia
 
     protected function generateMediaUrl(Media $media, ?string $conversion = null): ?string
     {
-        $media = $this->ensureMediaIsPublic($media);
-
         if ($conversion && ! $media->hasGeneratedConversion($conversion)) {
             $conversion = null;
         }

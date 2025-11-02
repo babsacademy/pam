@@ -299,14 +299,3 @@
   </div>
 </section>
 @endsection
-
-@push('scripts')
-<script>
-  // Update cart badge on page load
-  document.addEventListener('DOMContentLoaded', function() {
-    if (typeof CartManager !== 'undefined') {
-      CartManager.updateCartBadge();
-    }
-  });
-</script>
-@endpush

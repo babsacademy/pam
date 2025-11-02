@@ -130,9 +130,11 @@
 
   @include('partials.footer')
 
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
   <!-- Custom JavaScript -->
   <script src="{{ asset('js/cart.js') }}"></script>
   
   @stack('scripts')
 </body>
-</html>
