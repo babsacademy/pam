@@ -143,6 +143,11 @@
       </div>
     </div>
 
+    <!-- Newsletter -->
+    <div class="mt-8">
+      @include('components.newsletter-form')
+    </div>
+
     <!-- Bottom bar -->
     <div class="border-t border-[#5BA3D0]/30 mt-8 pt-6 text-center text-sm text-gray-300">
       <p>&copy; {{ date('Y') }} Poissonnerie Al Maktoum. Tous droits réservés.</p>
